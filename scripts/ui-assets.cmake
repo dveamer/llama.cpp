@@ -33,6 +33,7 @@ set(UI_VOICE_DIR "${UI_SOURCE_DIR}/../../lib/voice")
 set(HARNESS_DIR  "${UI_SOURCE_DIR}/../../lib/harness")
 set(UI_HUGGINGFACE_DIR "${UI_SOURCE_DIR}/../../lib/huggingface")
 set(UI_MCP_DIR   "${UI_SOURCE_DIR}/../../lib/mcp")
+set(DEMO_DIR     "${UI_SOURCE_DIR}/../../lib/demo")
 set(STAMP_FILE   "${UI_BINARY_DIR}/.ui-stamp")
 set(BUILD_OPTIONS_STAMP "${UI_BINARY_DIR}/.ui-build-options")
 set(EMBED_STAMP  "${UI_BINARY_DIR}/.ui-embed.sha256")
@@ -418,6 +419,13 @@ function(stage_sources)
     # and of Llama MCP: the app installs the MCP SDK its sources import
     file(COPY "${UI_MCP_DIR}/src"
         DESTINATION "${STAGE_DIR}/lib/mcp"
+        NO_SOURCE_PERMISSIONS
+    )
+
+    # and of Llama Demo: chat depends on it as file:../../lib/demo, so npm ci
+    # needs its package.json even though the production build does not import it
+    file(COPY "${DEMO_DIR}/package.json"
+        DESTINATION "${STAGE_DIR}/lib/demo"
         NO_SOURCE_PERMISSIONS
     )
 endfunction()

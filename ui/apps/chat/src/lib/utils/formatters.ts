@@ -142,6 +142,19 @@ export function formatTime(date: Date): string {
 }
 
 /**
+ * Format a chat message's timestamp for the row under the message: the time
+ * of day when it was made today, otherwise the date and the time.
+ */
+export function formatMessageTimestamp(timestamp: number): string {
+	const date = new Date(timestamp);
+	const time = formatTime(date);
+
+	if (date.toDateString() === new Date().toDateString()) return time;
+
+	return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())} ${time}`;
+}
+
+/**
  * Formats milliseconds to a human-readable time string for performance metrics.
  * Examples: "4h 12min 54s", "12min 34s", "45s", "0.5s"
  *

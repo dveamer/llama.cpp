@@ -10,6 +10,7 @@
 	import { ChatMessageStatisticsMode, MessageRole } from '#lib/enums/index.ts';
 	import { useProcessingState } from '#lib/hooks/use-processing-state.svelte.ts';
 	import { chatStore, settingsStore } from '#lib/stores/index.ts';
+	import { formatLocalIso, formatMessageTimestamp } from '#lib/utils/index.ts';
 
 	interface Props {
 		class?: string;
@@ -123,8 +124,16 @@
 		{/if}
 
 		{#if message.timestamp}
-			<div class={['max-w-4/5', !isLastUserMessage && 'message-meta']}>
-				<ChatMessageActionIcons actionsPosition="right" justify="end" />
+			<div class="flex max-w-4/5 items-center justify-end gap-2">
+				<span
+					class="text-caption tabular-nums text-muted-foreground"
+					title={formatLocalIso(new Date(message.timestamp))}
+				>
+					{formatMessageTimestamp(message.timestamp)}
+				</span>
+				<div class={!isLastUserMessage && 'message-meta'}>
+					<ChatMessageActionIcons actionsPosition="right" justify="end" />
+				</div>
 			</div>
 		{/if}
 	{/if}

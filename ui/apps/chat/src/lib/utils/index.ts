@@ -136,6 +136,7 @@ export {
 	formatNumber,
 	formatJsonPretty,
 	formatTime,
+	formatMessageTimestamp,
 	formatLocalIso,
 	formatElapsedTime,
 	formatPerformanceTime,

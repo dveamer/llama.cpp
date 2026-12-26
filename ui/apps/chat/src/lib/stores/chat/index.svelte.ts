@@ -1240,9 +1240,15 @@ class ChatStore implements ChatStreamHost, ChatFlowsHost {
 				if (onError) onError(error);
 			},
 			onFlowComplete: (finalTimings?: ChatMessageTimings) => {
-				if (finalTimings) {
-					const idx = conversationsStore.findMessageIndex(assistantMessage.id);
+				// Stamp the moment the reply finished so the row under it shows when
+				// the model actually answered, matching the continue-generation flow.
+				const doneAt = Date.now();
+				const idx = conversationsStore.findMessageIndex(assistantMessage.id);
 
+				if (idx !== -1) conversationsStore.updateMessageAtIndex(idx, { timestamp: doneAt });
+				DatabaseService.updateMessage(assistantMessage.id, { timestamp: doneAt }).catch(console.error);
+
+				if (finalTimings && idx !== -1) {
 					conversationsStore.updateMessageAtIndex(idx, { timings: finalTimings });
 					DatabaseService.updateMessage(assistantMessage.id, {
 						timings: finalTimings

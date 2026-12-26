@@ -14,7 +14,7 @@
 	import { MessageRole } from '#lib/enums/index.ts';
 	import { useProcessingState } from '#lib/hooks/use-processing-state.svelte.ts';
 	import { chatStore, modelsStore, serverStore, settingsStore } from '#lib/stores/index.ts';
-	import { hasAgenticContent, modelLoadProgressText } from '#lib/utils/index.ts';
+	import { formatLocalIso, formatMessageTimestamp, hasAgenticContent, modelLoadProgressText } from '#lib/utils/index.ts';
 
 	interface Props {
 		class?: string;
@@ -228,16 +228,24 @@
 	{/if}
 
 	{#if message.timestamp && !editCtx.isEditing}
-		<div class={isLastAssistantMessage ? undefined : 'message-meta'}>
-			<ChatMessageActionIcons
-				actionsPosition="left"
-				justify="start"
-				{onContinue}
-				onRawOutputToggle={(enabled) => (showRawOutput = enabled)}
-				{onRegenerate}
-				rawOutputEnabled={showRawOutput}
-				showRawOutputSwitch={currentConfig.showRawOutputSwitch}
-			/>
+		<div class="flex items-center gap-2">
+			<span
+				class="text-caption tabular-nums text-muted-foreground"
+				title={formatLocalIso(new Date(message.timestamp))}
+			>
+				{formatMessageTimestamp(message.timestamp)}
+			</span>
+			<div class={!isLastAssistantMessage && 'message-meta'}>
+				<ChatMessageActionIcons
+					actionsPosition="left"
+					justify="start"
+					{onContinue}
+					onRawOutputToggle={(enabled) => (showRawOutput = enabled)}
+					{onRegenerate}
+					rawOutputEnabled={showRawOutput}
+					showRawOutputSwitch={currentConfig.showRawOutputSwitch}
+				/>
+			</div>
 		</div>
 	{/if}
 </div>
